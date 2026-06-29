@@ -1,73 +1,85 @@
-# DM LM Pro — Light Manager
+# 💡 DM LM Pro — Light Manager
+### A Foundry VTT Module for Dynamic Lighting
+**Created by DM Asmo — Pacts & Polyhedrals**
 
-A professional-grade, **GM-only** lighting control centre for Foundry VTT. Set scene
-mood, light tokens, and place ambient lights anywhere on the map — all from one
-floating, draggable panel. Ported to **Foundry v14** (compatible with v13+).
+> Free to use. Made with love for the TTRPG community.
+
+[![Patreon](https://img.shields.io/badge/Patreon-Support%20Us-F96854?style=for-the-badge&logo=patreon)](https://www.patreon.com/cw/pactsandpolyhedrals)
+[![Book a Game](https://img.shields.io/badge/StartPlaying-Book%20a%20Game-4ADE80?style=for-the-badge)](https://startplaying.games/gm/dmasmo)
+
+---
+
+## What is DM LM Pro?
+
+DM LM Pro (Light Manager) is a **GM-only** lighting control centre for Foundry VTT. It puts scene mood, token lights, and ambient light placement into one floating, draggable panel — so you can change the entire feel of a map mid-session without ever opening the lighting layer or a config sheet.
+
+### ✨ Features
+
+**Scene Mood**
+- 🌅 **11 Scene Presets** — Daylight, Dawn, Dusk, Moonlight, Night, Dungeon, Storm, Hellfire, Fey Glow, Arcane, Horror
+- 🌗 **Smooth Fades** — Shift-click any preset to fade over a configurable duration instead of snapping
+- 🎚 **Darkness Control** — set any exact darkness with a synced slider + rotary knob and Apply
+- 🌍 **Global Light Toggle** — flip scene-wide illumination independently
+- ⚫ **Blackout / Restore** — drop to total darkness and bring it all back in one click
+- ☀ **Reset to Day** — instant return to bright, globally-lit
+
+**Token Lights**
+- 🔦 **5 Token Presets** — Torch, Light, Lantern, Candle, Safe Darkness
+- 💾 **Save & Restore** — SEL ON/OFF and ALL ON/OFF remember each token's previous light via Foundry flags
+- 🎨 **Custom Token Light** — build any light from scratch with rotary knobs (Bright, Dim, Alpha, Luminosity), colour, animation, speed, intensity, and reverse
+- 🗂 **4 Custom Slots** — save and recall your own token-light builds
+
+**Ambient Lights**
+- 🕯 **14 Ambient Presets** — Candle, Torch, Lantern, Campfire, Bonfire, Moonbeam, Holy, Infernal, Fey, Arcane, Portal, Darkness Zone, Void, and Lightning Flash
+- 🎯 **Click-to-Place** — pick a preset, then click the map exactly where the light goes (Shift = snap to grid, Esc / right-click = cancel)
+- ⚡ **Auto-Flash** — Lightning drops instantly and removes itself after a beat
+- 🧹 **Delete All** — clear every ambient light at once
+
+**Memory & Export**
+- 🧠 **3 Scene Memory Slots (A/B/C)** — capture darkness, global light, and all ambient lights with positions
+- 📤 **JSON Export** — download a full backup of your presets and memory
 
 ---
 
 ## Installation
 
-**Manifest URL (recommended)**
-In Foundry → *Add-on Modules → Install Module*, paste:
-
+**Method 1 — Manifest URL** (recommended)
 ```
 https://github.com/pacts-and-polyhedrals/dm-lm-pro/releases/latest/download/module.json
 ```
+Paste this into Foundry's "Install Module" dialog.
 
-**Manual**
-Unzip `dm-lm-pro.zip` so that a `dm-lm-pro/` folder lands inside your Foundry
-`Data/modules/` directory, then enable it in your world.
+**Method 2 — Manual**
+Download `dm-lm-pro.zip` from the [latest release](https://github.com/pacts-and-polyhedrals/dm-lm-pro/releases/latest) and unzip the `dm-lm-pro/` folder into your Foundry `Data/modules/` directory.
 
----
-
-## Opening the panel
-
-A **lightbulb** button appears at the bottom of the **Lighting** scene-control
-group (only for GMs). Click it to open or close the panel. It can also be toggled
-from a macro or the console with `DMLM.toggle()`.
+Once enabled, GMs get a **lightbulb** button in the Lighting scene-control group. It can also be toggled from a macro or the console with `DMLM.toggle()`.
 
 ---
 
-## Feature overview
+## Requirements
 
-- **Token Power** — `SEL ON/OFF` and `ALL ON/OFF` save and restore each token's
-  previous light via a Foundry flag.
-- **Token Presets** — Torch, Light, Lantern, Candle, Safe Darkness, plus Remove.
-- **Scene Lighting** — 11 mood presets (Daylight → Horror). **Shift-click** a
-  preset to fade over the *Fade MS* duration; plain click snaps. A darkness
-  **slider** and **knob** + Apply let you dial any exact value. Global light,
-  Blackout/Restore, and Reset-to-Day are one click each.
-- **Ambient Lights** — 14 presets with **click-to-place** targeting: click a
-  preset, then click the map exactly where the light goes. **Shift** snaps to the
-  grid; **Esc** or **right-click** cancels. Lightning Flash drops instantly and
-  auto-removes. Delete All clears every ambient light.
-- **Scene Memory** — 3 slots (A/B/C) capture darkness, global light, and all
-  ambient lights with positions. Export downloads a JSON backup.
-- **Custom Token Light** — build a light from scratch with rotary knobs, colour,
-  and animation; save to 4 custom slots.
+- Foundry VTT v13–v14 (verified on 14.359)
+- Any game system — lighting is system-agnostic
 
 ---
 
-## What changed in v2.0.0 (v12 → v14 port)
+## Support & Community
 
-- **Scene-control button** rewritten for the v13/v14 record-based
-  `getSceneControlButtons` API (keyed `controls`/`tools`, `onChange` handler).
-- **Scene darkness** now writes `environment.darknessLevel` — `Scene#darkness`
-  lost its backward-compat shim in v14.
-- **Perception refresh** uses the v14 flag set
-  (`initializeLighting`/`refreshVision`/`refreshOcclusion`/`refreshSounds`).
-- **Ambient placement fixed**: lights now land exactly where you click instead of
-  at the last canvas-hover position. Coordinates are derived from the click event
-  itself, so zoom and pan are respected.
-- **UI**: collapsible sections, a darkness slider, a placement banner, a
-  collapse-all header button, button tooltips, and a Moonlight scene preset
-  (previously defined but missing its button).
+This module is **free** and always will be.
+If you enjoy it and want to support continued development:
 
-> Note: custom presets and scene memory are stored in the browser's
-> `localStorage`, so they are local to that GM's browser (matching the original
-> prototype behaviour).
+- ❤ **[Patreon](https://www.patreon.com/cw/pactsandpolyhedrals)** — Support Pacts & Polyhedrals
+- 🎮 **[Book a Game](https://startplaying.games/gm/dmasmo)** — Play in one of DM Asmo's campaigns on StartPlaying.games
 
-## License
+For bugs and feature requests, open an [issue](https://github.com/pacts-and-polyhedrals/dm-lm-pro/issues).
 
-MIT
+---
+
+## Credits
+
+Built by **DM Asmo** for the Pacts & Polyhedrals community.
+Companion module: **DM DJ Pro** — both panels can be open at once, each with its own toolbar button.
+
+---
+
+*Pacts & Polyhedrals is not affiliated with Wizards of the Coast.*
